@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xml:lang="zh-Hans" lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
+    <title>在线投骰子</title>
+    <meta name="Keywords" content="投骰子,骰子,自定义骰子">
+    <meta name="description" content="在线投骰子，可自定义骰子数量，简单好用的骰子工具">
+    <meta name="renderer" content="webkit">
+    <meta property="og:title" content="在线投骰子 - 在线工具箱">
+    <meta property="og:description" content="在线投骰子，可自定义骰子数量，简单好用的骰子工具">
+    <meta property="og:type" content="article">
+    
+    <script src="jquery-2.2.4.min.js"></script>
+    <link rel="stylesheet" href="layui.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="aitoollist.css">
+    <script src="layui.js"></script>
+</head>
+<body class="clear">
+    <style>
+    .dicediv{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        flex-direction: row-reverse;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        padding: 1rem 0;
+        background-color: #f6f7fa;
+    }
+    .dicediv img{
+        width: 3.5rem;
+        height: 3.5rem;
+        margin: 0.5rem;
+    }
+    .butdivdiv{
+        text-align: center;
+        border: 1px solid #dadeeb;
+        padding: 0.5rem 0;
+        background-color: #f6f7fa;
+    }
+    .butdiv{
+        display: inline-block;
+        margin-top: 0;
+    }
+    .butdiv .layui-form {
+        text-align: left;
+    }
+    .butdiv .layui-form-select .layui-input{
+        height: 1.7rem;
+        text-align: left;
+    }
+    .butdiv span{
+        float: unset;
+    }
+    @media screen and (max-width: 480px) {
+        .butdivdiv {
+            padding: 0.5rem;
+        }
+        .butdiv{
+            width: 100%;
+            margin: 0;
+            text-align: center;
+            padding: 0;
+        }
+
+        .butdiv .layui-form{
+            margin: 0.1rem 0;
+            width: 100% !important;
+        }
+    }
+    .night .dicediv{
+        background-color: #333;
+    }
+    .night .butdivdiv{
+        background-color: #222;
+        border: 1px solid #333;
+    }
+    </style>
+<script>document.write(function(a){a=unescape(a);var c=String.fromCharCode(a.charCodeAt(0)-a.length);for(var i=1;i<a.length;i++){c+=String.fromCharCode(a.charCodeAt(i)-c.charCodeAt(i-1))}return c}("%u0673%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%86%CD%CC%C8%C9%CD%DF%96Xn%9A%C6%93%93%9A%9B%9CiR%60H*@@@@@@@%5C%A5%D6%D4%87%93%E5%D5%A0_S_%9E%DE%D5%89B%83%CF%CD%D4%E6%B0_Ulichh%95%C7%97%96%86%60H*@@@@@@@%5C%A5%D6%D4%87%93%E5%D5%A0_S_%9E%DE%D5%89B%83%CF%CD%D4%E6%B0_Ulichh%95%C7%97%96%86%60H*@@@@@@@%5C%A5%D6%D4%87%93%E5%D5%A0_S_%9E%DE%D5%89B%83%CF%CD%D4%E6%B0_Ulichh%95%C7%97%96%86%60H*@@@%5Ck%93%CD%DF%B4H*@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%84%D7%E9%D8%CD%DF%DA%CD%DF%96Xjg%96%94%98%9BokbR%60H*@@@@@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%84%D7%E9%D8%CD%DF%96Uf%95%94%95%9Ei%94%C5%98Y%60H*@@@@@@@@@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%93%D5%E1%DF%8D%84%97%94%C2%91efeg%95%84B%93%E7%ED%E5%D1%A2_%99%E0%CD%D8%DC%A2ZQcb%A0%E8%B3%5D%60H*@@@@@@@@@@@@@@@%5C%AF%D8%D1%D1%C8%D7%94%8C%CD%DA%A6%93%CF%D5%E0%D9%D7%AF_%84%D0%CD%D3%ED%E9%D5%D8%95%60H*@@@@@@@@@@@@@@@%5C%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_SS%60o%u4E5B%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_TT%60p%u4E5C%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_UUB%93%D8%D1%D1%C8%D7%D9%C9%A2q%u4E5D%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_VV%60r%u4E5E%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_WW%60s%u4E5F%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_XX%60t%u4E60%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_YY%60u%u4E61%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_ZZ%60v%u4E62%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_%5B%5B%60w%u4E63%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_SaR%60oa%u4E5A%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_SbS%60ob%u4E5B%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_ScT%60oc%u4E5C%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_SdU%60od%u4E5D%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_SeV%60oe%u4E5E%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_SfW%60of%u4E5F%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_SgX%60og%u4E60%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_ShY%60oh%u4E61%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_SiZ%60oi%u4E62%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_Sj%5B%60oj%u4E63%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%ACz%AB%DF%E4%DD%D8%DD%8E%96%D7%CD%E1%DA%A2_TbR%60pb%u4E5A%uE8DA%uF600%u5B8Ck%9E%DF%E4%DD%D8%DD%AC%5E@@@@@@@@@@@%5Ck%A2%D8%D1%D1%C8%D7%B2H*@@@@@@@@@@@%5Ck%93%CD%DF%B4H*@@@@@@@@@@@%5C%AF%E3%D1%CF%8E%8F%DD%D1%CF%D5%CC%CE%A8_%89%D6%E2%DB%C9%CA%E3%E3%91QKB%83%CF%CD%D4%E6%B0_%95%E3%D1%CF%CD%94f%96%9D%9C%C9%C7%97e%91%83%60%u5F3E%uB8CB%uBC60%uFD45%uF600%u5B8Ck%A2%E3%D1%CF%ACH*@@@@@@@@@@@%5C%AF%E3%D1%CF%8E%83%CF%CD%D4%E6%B0_%85%CF%D1%C6%D3%E5%93R%98%9Fjg%99%9B%9D%96%97%88B%8F%DD%D1%CF%D5%CC%CE%A8_%8C%CB%D7%D7%D4%D6%D5%DB%D9%E4%AE%A6%DB%D2%C4%D5%DD%D8%DD%9C%A0%D7%D1%DB%D0%C5%8CQd%5D%60%u920B%u113B%u7FAAk%A2%E3%D1%CF%ACH*@@@@@@@%5Ck%93%CD%DF%B4H*@@@%5Ck%93%CD%DF%B4H*@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%94%D7%D8%E7%E8%DD%D9%E3%93%83%C9%97ijc%95%C8%9BnY%60H*@@@@@@@%5C%AF%E3%D1%CF%8E%83%CF%CD%D4%E6%B0_%95%E3%D1%CF%CD%94f%96%9D%9C%C9%C7%97e%91%83%60%u51B1%uA001%uB5BA%uC511%uAF5C%uA042%uCD98%u7DE7%uFF56k%A2%E3%D1%CF%ACH*@@@@@@@%5C%AC%AEo%u3032%u972D%uC511%uAF5C%uA566%uA2D4%uB906%uCD00%uD68F%uCF4E%uBE33%uC64C%uFE67%uF600%uD1D4%uEA2D%uE07E%u9CD7%u303Ek%9F%AEH*@@@@@@@%5C%AC%AEp%u3033%u90A9%uB497%uA2D4%uDEEE%uF2F2%uFD99%uF600%uD1D4%uDBF4%uF73F%u90DB%u660C%uC01A%uAD09%uA2D4%uDEEE%uF2F2%u631Bb%u4E5A%uE8DA%uF600%u8B52%u303Ek%9F%AEH*@@@@@@@%5C%AC%AEq%u3034%uA0BA%uC2B4%u521D%u5F22%uB8CB%uBC60%uFD45%uF600%u5B72%u5C53%uB020%uA2D4%uA0DF%uC5AA%uD645%uC64C%uFE67%uF600%uD1D4%uC92C%uC7E3%u7447%u51B4%uC7E3%uF40E%uE632%uBB6D%uA328%uE5A9%uFDC9%uB934%uC5AA%u0E60%uF600%uD1D4%uE73D%uD629%u9572%u303Ek%9F%AEH*@@@@@@@%5C%AC%AEr%u3035%uA0BA%uC2B4%u521D%u91EF%u113B%u7F90%u632B%uF7B7%u93BA%u527F%uA762%uC1F4%uE87F%u152A%uF600%uBDE5%uC64C%uDA3B%uF557%uE66F%u979E%u303Ek%9F%AEH%14*@@@@@@@%5C%AC%AEs%u3036%u972D%uC511%uAF5C%uD026%uDB0D%uB68F%uA881%u4D5C%u6328%uE13E%uCE8E%uA083%uA30E%u5311%u7007%uD0DE%uBF11%uB068%uC667%uA521%u303Ek%9F%AEH*@@@%5Ck%93%CD%DF%B4"));</script>    <script>
+    function _0x3f38(){const _0x168f2d=['1.png','length','527427hCKfQb','html','12450vCuJqh','230415auAaJe','d2.png','6085360NgEhUz','2779qgPFwi','620EWHRHu','elem','1045811wufEoF','attr','.dicediv','.dicediv img','each','d1.png" />','2702300pqxbAD','3116OufbKA','d3.png','.png','select(bn_types)','2DJjwCM'];_0x3f38=function(){return _0x168f2d;};return _0x3f38();}(function(_0x2f8107,_0x1fee8a){const _0x3eacda=_0x36fc,_0x371acf=_0x2f8107();while(!![]){try{const _0x4c472f=parseInt(_0x3eacda(0xa4))/0x1*(parseInt(_0x3eacda(0x98))/0x2)+-parseInt(_0x3eacda(0x9e))/0x3+-parseInt(_0x3eacda(0xab))/0x4*(parseInt(_0x3eacda(0xa2))/0x5)+-parseInt(_0x3eacda(0x9d))/0x6*(-parseInt(_0x3eacda(0xa1))/0x7)+-parseInt(_0x3eacda(0xa0))/0x8+parseInt(_0x3eacda(0x9b))/0x9+-parseInt(_0x3eacda(0xaa))/0xa;if(_0x4c472f===_0x1fee8a)break;else _0x371acf['push'](_0x371acf['shift']());}catch(_0x34508c){_0x371acf['push'](_0x371acf['shift']());}}}(_0x3f38,0xb0bb0));var simgdir='';layui['use'](function(){const _0x2d196e=_0x36fc;var _0x2040c9=layui['form'];_0x2040c9['on'](_0x2d196e(0x97),function(_0x261ccd){const _0x39088d=_0x2d196e;var _0x3ec833=_0x261ccd[_0x39088d(0xa3)];let _0x584e19='';for(let _0x3171e9=0x0;_0x3171e9<_0x261ccd['value'];_0x3171e9++){_0x584e19+='<img src="'+simgdir+_0x39088d(0xa9);}$(_0x39088d(0xa6))[_0x39088d(0x9c)](_0x584e19);});});function _0x36fc(_0x43fcde,_0x55e408){const _0x3f38a2=_0x3f38();return _0x36fc=function(_0x36fcb6,_0x209922){_0x36fcb6=_0x36fcb6-0x97;let _0x218271=_0x3f38a2[_0x36fcb6];return _0x218271;},_0x36fc(_0x43fcde,_0x55e408);}function goshaizi(){const _0x1c90a4=_0x36fc;let _0x198680=[simgdir+_0x1c90a4(0x99),simgdir+_0x1c90a4(0x9f),simgdir+_0x1c90a4(0xac),simgdir+'d4.png'],_0xba3b8f=0x0,_0x376ba6=0x0,_0x336aa8=setInterval(()=>{const _0x3980ab=_0x1c90a4;_0x376ba6++,_0x376ba6>=_0x198680[_0x3980ab(0x9a)]&&(_0x376ba6=0x0),$(_0x3980ab(0xa7))[_0x3980ab(0xa5)]('src',_0x198680[_0x376ba6]),_0xba3b8f++,_0xba3b8f>0xc&&(clearInterval(_0x336aa8),$(_0x3980ab(0xa7))[_0x3980ab(0xa8)](function(){const _0x559bb6=_0x3980ab;let _0x2fb7c9=0x1;_0x2fb7c9=Math['floor'](Math['random']()*0x6+0x1),$(this)['attr']('src',simgdir+_0x2fb7c9+_0x559bb6(0xad));}));},0x64);}
+    </script>
+</body>
+</html>
